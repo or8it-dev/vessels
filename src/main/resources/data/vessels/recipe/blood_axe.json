@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "RXR",
+    "RAR",
+    " V "
+  ],
+  "key": {
+    "R": {
+      "item": "minecraft:redstone_block"
+    },
+    "X": {
+      "item": "minecraft:fermented_spider_eye"
+    },
+    "A": {
+      "item": "minecraft:diamond_axe"
+    },
+    "V": {
+      "item": "vessels:vessel"
+    }
+  },
+  "result": {
+    "id": "vessels:blood_axe",
+    "count": 1
+  }
+}

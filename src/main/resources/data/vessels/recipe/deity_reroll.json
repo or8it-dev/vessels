@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GVG",
+    "VSV",
+    "GVG"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "V": {
+      "item": "vessels:vessel"
+    },
+    "S": {
+      "item": "vessels:deity_soul"
+    }
+  },
+  "result": {
+    "id": "vessels:deity_reroll",
+    "count": 1
+  }
+}

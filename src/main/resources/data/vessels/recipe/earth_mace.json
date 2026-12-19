@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "IHI",
+    "DBD",
+    " V "
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_block"
+    },
+    "H": {
+      "item": "minecraft:heavy_core"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "B": {
+      "item": "minecraft:breeze_rod"
+    },
+    "V": {
+      "item": "vessels:vessel"
+    }
+  },
+  "result": {
+    "id": "vessels:earth_mace",
+    "count": 1
+  }
+}

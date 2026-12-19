@@ -1,0 +1,48 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "vessels:deity/chest_1",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "vessels:deity/chest_2",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "vessels:deity/chest_3",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "vessels:deity/chest_4",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "vessels:deity/chest_5",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "vessels:deity/chest_6",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "vessels:deity_soul"
+        }
+      ]
+    }
+  ]
+}

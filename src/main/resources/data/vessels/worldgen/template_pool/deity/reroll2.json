@@ -1,0 +1,15 @@
+{
+  "name": "vessels:deity/reroll2",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "vessels:deity_reroll2",
+        "processors": "vessels:deity_no_air",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

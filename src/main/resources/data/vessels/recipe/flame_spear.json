@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MDM",
+    "GBG",
+    " V "
+  ],
+  "key": {
+    "M": {
+      "item": "minecraft:magma_block"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "G": {
+      "item": "minecraft:ghast_tear"
+    },
+    "B": {
+      "item": "minecraft:blaze_rod"
+    },
+    "V": {
+      "item": "vessels:vessel"
+    }
+  },
+  "result": {
+    "id": "vessels:flame_spear",
+    "count": 1
+  }
+}

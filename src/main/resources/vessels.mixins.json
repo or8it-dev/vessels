@@ -1,0 +1,26 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.voiddev.vessels.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BlockMixin",
+    "LivingEntityMixin",
+    "ThrownEnderpearlMixin",
+    "ThrownPotionMixin",
+    "PlayerMixin",
+    "SlotMixin",
+    "ItemEntityMixin",
+    "HopperMixin",
+    "MaceItemMixin",
+    "OracleEntityMixin",
+    "OracleServerPlayerMixin"
+  ],
+  "client": [
+    "ElytraLayerMixin",
+    "PlayerInfoMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
