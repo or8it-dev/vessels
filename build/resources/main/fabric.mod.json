@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "vessels",
+  "version": "1.0.0",
+  "name": "Vessels",
+  "description": "Long ago, deities ruled over the world with powers strong enough to shatter reality. But their power brought ruin, and they wiped each other out in their search for power. Their spirits, however, remain. Will you be the one to carry on their legacy? Or will there legacy be lost forever...",
+  "authors": ["Void"],
+  "license": "All-Rights-Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "main": [{ "adapter": "kotlin", "value": "net.voiddev.vessels.Vessels" }],
+    "client": [{ "adapter": "kotlin", "value": "net.voiddev.vessels.client.VesselsClient" }]
+  },
+  "mixins": ["vessels.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*",
+    "fabric-language-kotlin": "*",
+    "veil": "*"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "cooldowns": {
+    "oceans": 2.0,
+    "flame": 15.0,
+    "earth": 5.0,
+    "space": 10.0,
+    "blood": 2.0,
+    "light": 15.0,
+    "mace": 45.0
+  },
+  "oceans": {
+    "dashSpeed": 3.0,
+    "conduitSeconds": 60
+  },
+  "flame": {
+    "breathDamage": 4.0,
+    "breathRange": 6.0,
+    "breathAngle": 25.0,
+    "fireballDamage": 14.0,
+    "fireballPower": 3,
+    "waterSeconds": 15
+  },
+  "earth": {
+    "pushStrength": 1.5,
+    "wallSeconds": 30,
+    "maxWalls": 2
+  },
+  "space": {
+    "pearlLandingDamage": 5.0
+  },
+  "blood": {
+    "maxMeter": 100.0,
+    "huntDrainPerSecond": 2.5,
+    "lifesteal": 0.4,
+    "maxSpeedBonus": 0.4,
+    "brimstoneRange": 60.0,
+    "maxCharge": 8,
+    "ticksPerHp": 5,
+    "chargeTicksPerHp": 20
+  },
+  "light": {
+    "beamDamage": 3.0,
+    "beamRadius": 3.0
+  },
+  "items": {
+    "weaponsNeedSkill": true,
+    "chooseVessel": true
+  }
+}

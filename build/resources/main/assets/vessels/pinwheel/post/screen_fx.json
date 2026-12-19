@@ -1,0 +1,10 @@
+{
+  "stages": [
+    {
+      "type": "veil:blit",
+      "shader": "vessels:post/screen_fx",
+      "in": "minecraft:main",
+      "out": "minecraft:main"
+    }
+  ]
+}

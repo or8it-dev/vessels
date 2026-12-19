@@ -1,0 +1,11 @@
+{
+  "flame": {
+    "status": "EXISTS",
+    "dim": "minecraft:overworld",
+    "x": 8,
+    "y": 63,
+    "z": 123,
+    "ticks": 0,
+    "starter": "Player206"
+  }
+}

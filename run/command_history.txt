@@ -1,0 +1,38 @@
+/give Player325 vessels:vessel
+/give Player325 vessels:deity_soul
+/vessel skills reload
+/give Player565 minecraft:water_bucket 1
+/summon minecraft:ender_dragon ~ ~ ~
+/vessel skills reload
+/vessel set Player177 light
+/vessel set Player177 earth
+/vessel set Player555 light
+/vessel set Player555 blood
+/give Player555 minecraft:bogged_spawn_egg
+/vessel set Player555 light
+/time set day
+/weather clear
+/gamerule doDaylightCycle false
+/gamerule doWeatherCycle false
+/give Player517 vessels:earth_mace
+/vessel ritual light set time 0.1
+/vessel ritual light end
+/vessel ritual light set time 0.1
+/vessel ritual light end
+/vessel ritual light set time 0.1
+/vessel ritual blood set time 0.1
+/vessel ritual blood end
+/vessel ritual blood set time 0.1
+/vessel ritual oceans set time 0.1
+/vessel ritual space set time 0.1
+/vessel ritual light end
+/vessel ritual light set time 0.1
+/vessel ritual light set time 0.05
+/give Player353 minecraft:ender_eye 1
+/vessel ritual light end
+/vessel ritual light set time 0.0001
+/vessel ritual flame end
+/vessel ritual flame set time 0.01
+/oracle
+/time set day
+/enchant Player669 minecraft:wind_burst 2
