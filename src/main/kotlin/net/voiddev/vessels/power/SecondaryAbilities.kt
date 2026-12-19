@@ -57,8 +57,8 @@ object SecondaryAbilities {
             it !== p && it.isAlive && !it.isSpectator && it !is ArmorStand
         }
 
-    private fun magic(p: ServerPlayer, t: LivingEntity, amount: Float) {
-        t.hurt(p.serverLevel().damageSources().indirectMagic(p, p), amount)
+    private fun magic(p: ServerPlayer, t: LivingEntity, amount: Float, id: String = "ability") {
+        t.hurt(AbilityDamage.source(p.serverLevel(), id, p), amount)
     }
 
     private fun fx(e: LivingEntity, eff: Holder<MobEffect>, ticks: Int, amp: Int = 0) {
@@ -175,7 +175,7 @@ object SecondaryAbilities {
         },
         // Flame
         Ability(VesselType.FLAME, "fire_nova", "Fire Nova", "Burns and hurts everything around you.", 240) { p ->
-            for (t in near(p, 5.0)) { t.igniteForSeconds(5f); magic(p, t, 5f) }
+            for (t in near(p, 5.0)) { t.igniteForSeconds(5f); magic(p, t, 5f, "fire_nova") }
             puff(p, ParticleTypes.FLAME, 150, 3.0); puff(p, ParticleTypes.LAVA, 20, 2.0)
             sound(p, SoundEvents.BLAZE_SHOOT, 0.7f)
             true
@@ -191,7 +191,7 @@ object SecondaryAbilities {
         Ability(VesselType.FLAME, "magma_shield", "Magma Shield", "Fire aura: resistance and burning for anyone who gets close.", 400) { p ->
             fx(p, MobEffects.DAMAGE_RESISTANCE, 160, 1); fx(p, MobEffects.FIRE_RESISTANCE, 200)
             repeat(p, 8, 20) {
-                for (t in near(p, 3.0)) { t.igniteForSeconds(3f); magic(p, t, 2f) }
+                for (t in near(p, 3.0)) { t.igniteForSeconds(3f); magic(p, t, 2f, "magma_shield") }
                 puff(p, ParticleTypes.FLAME, 40, 1.5)
             }
             sound(p, SoundEvents.FIRECHARGE_USE, 0.6f)
@@ -205,7 +205,7 @@ object SecondaryAbilities {
                 lvl.sendParticles(ParticleTypes.EXPLOSION_EMITTER, c.x, c.y + 0.5, c.z, 1, 0.0, 0.0, 0.0, 0.0)
                 lvl.playSound(null, c.x, c.y, c.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 1.5f, 0.8f)
                 if (p.isAlive) for (t in lvl.getEntitiesOfClass(LivingEntity::class.java, net.minecraft.world.phys.AABB(c, c).inflate(4.0)) { it !== p && it.isAlive && it !is ArmorStand }) {
-                    t.igniteForSeconds(6f); magic(p, t, 10f)
+                    t.igniteForSeconds(6f); magic(p, t, 10f, "meteor")
                     push(t, t.position().subtract(c).normalize().scale(0.8).add(0.0, 0.5, 0.0))
                 }
             }
@@ -218,7 +218,7 @@ object SecondaryAbilities {
             true
         },
         Ability(VesselType.EARTH, "quake", "Quake", "Slams the ground: damages and launches nearby enemies.", 260) { p ->
-            for (t in near(p, 5.0)) { magic(p, t, 6f); push(t, Vec3(t.deltaMovement.x, 0.8, t.deltaMovement.z)) }
+            for (t in near(p, 5.0)) { magic(p, t, 6f, "quake"); push(t, Vec3(t.deltaMovement.x, 0.8, t.deltaMovement.z)) }
             puff(p, ParticleTypes.EXPLOSION, 10, 2.5); puff(p, ParticleTypes.CAMPFIRE_COSY_SMOKE, 20, 2.5, speed = 0.02)
             sound(p, SoundEvents.GENERIC_EXPLODE.value(), 0.6f, 0.8f)
             true
@@ -231,7 +231,7 @@ object SecondaryAbilities {
                 val at = p.position().add(dir.scale(i.toDouble()))
                 spike(lvl, BlockPos.containing(at), 2 + (i % 2), 0)
                 for (t in lvl.getEntitiesOfClass(LivingEntity::class.java, net.minecraft.world.phys.AABB(at, at).inflate(1.0, 1.5, 1.0)) { it !== p && it.isAlive && it !is ArmorStand }) {
-                    if (hit.add(t)) { magic(p, t, 7f); push(t, Vec3(t.deltaMovement.x, 0.6, t.deltaMovement.z)) }
+                    if (hit.add(t)) { magic(p, t, 7f, "earth_spikes"); push(t, Vec3(t.deltaMovement.x, 0.6, t.deltaMovement.z)) }
                 }
             }
             true
@@ -290,7 +290,7 @@ object SecondaryAbilities {
         },
         Ability(VesselType.BLOOD, "crimson_burst", "Crimson Burst", "Damages everything around you and heals you for each hit.", 260) { p ->
             val targets = near(p, 5.0)
-            for (t in targets) magic(p, t, 4f)
+            for (t in targets) magic(p, t, 4f, "crimson_burst")
             if (targets.isNotEmpty()) p.heal(minOf(8f, targets.size * 2f))
             puff(p, net.voiddev.vessels.registry.ModParticles.BLOOD_MOTE, 80, 2.5); puff(p, ParticleTypes.DAMAGE_INDICATOR, 20, 2.0)
             sound(p, SoundEvents.WARDEN_SONIC_CHARGE, 1.4f, 0.7f)
@@ -316,7 +316,7 @@ object SecondaryAbilities {
         Ability(VesselType.LIGHT, "holy_nova", "Holy Nova", "Heals nearby players, burns undead.", 260) { p ->
             for (t in near(p, 6.0)) {
                 if (t is net.minecraft.world.entity.player.Player) t.heal(6f)
-                else if (t.type.`is`(net.minecraft.tags.EntityTypeTags.UNDEAD)) { t.igniteForSeconds(5f); magic(p, t, 8f) }
+                else if (t.type.`is`(net.minecraft.tags.EntityTypeTags.UNDEAD)) { t.igniteForSeconds(5f); magic(p, t, 8f, "holy_nova") }
             }
             p.heal(4f)
             puff(p, ParticleTypes.END_ROD, 80, 3.0); puff(p, ParticleTypes.HEART, 8, 0.8)
@@ -340,7 +340,7 @@ object SecondaryAbilities {
             val look = p.lookAngle
             push(p, Vec3(look.x * 1.8, 0.2, look.z * 1.8))
             p.fallDistance = 0f
-            repeat(p, 6, 2) { for (t in near(p, 2.0)) magic(p, t, 2f); puff(p, ParticleTypes.END_ROD, 12, 0.3) }
+            repeat(p, 6, 2) { for (t in near(p, 2.0)) magic(p, t, 2f, "radiant_dash"); puff(p, ParticleTypes.END_ROD, 12, 0.3) }
             sound(p, SoundEvents.ENDER_DRAGON_FLAP, 1.4f)
             true
         },

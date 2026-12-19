@@ -4,7 +4,27 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b8dc666c-4828-435a-a2a7-2718402aded1" name="Changes" comment="Added workflow" />
+    <list default="true" id="b8dc666c-4828-435a-a2a7-2718402aded1" name="Changes" comment="Added workflow">
+      <change beforePath="$PROJECT_DIR$/.gradle/9.8.0/checksums/checksums.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.8.0/checksums/checksums.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/9.8.0/checksums/md5-checksums.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.8.0/checksums/md5-checksums.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/9.8.0/checksums/sha1-checksums.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.8.0/checksums/sha1-checksums.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/jsonSchemas.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/jsonSchemas.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/net/voiddev/vessels/mixin/OracleEntityMixin.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/voiddev/vessels/mixin/OracleEntityMixin.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/net/voiddev/vessels/mixin/OracleServerPlayerMixin.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/voiddev/vessels/mixin/OracleServerPlayerMixin.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/net/voiddev/vessels/Events.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/net/voiddev/vessels/Events.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/net/voiddev/vessels/core/Oracle.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/net/voiddev/vessels/core/Oracle.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/net/voiddev/vessels/core/Rituals.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/net/voiddev/vessels/core/Rituals.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/net/voiddev/vessels/power/BloodVessel.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/net/voiddev/vessels/power/BloodVessel.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/net/voiddev/vessels/power/FlameVessel.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/net/voiddev/vessels/power/FlameVessel.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/net/voiddev/vessels/power/LightVessel.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/net/voiddev/vessels/power/LightVessel.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/net/voiddev/vessels/power/OceansVessel.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/net/voiddev/vessels/power/OceansVessel.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/net/voiddev/vessels/power/SecondaryAbilities.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/net/voiddev/vessels/power/SecondaryAbilities.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/net/voiddev/vessels/power/WeaponAbilities.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/net/voiddev/vessels/power/WeaponAbilities.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/assets/vessels/lang/en_us.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/assets/vessels/lang/en_us.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/assets/vessels/models/item/earth_mace.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/assets/vessels/models/item/earth_mace.json" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -63,41 +83,41 @@
     <option name="INCOMING_COMMITS_CHECK_STRATEGY" value="FETCH" />
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
-  "lastFilter": {
-    "state": "OPEN",
-    "assignee": "or8it-dev"
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;or8it-dev&quot;
   }
-}]]></component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/or8it-dev/vessels.git",
-    "accountId": "5f756f95-6d9b-435b-ab1f-290c45f140c2"
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/or8it-dev/vessels.git&quot;,
+    &quot;accountId&quot;: &quot;5f756f95-6d9b-435b-ab1f-290c45f140c2&quot;
   }
-}]]></component>
+}</component>
   <component name="McpProjectServerCommands">
     <commands />
     <urls />
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.001677739918352" />
-      <entry key="MS500" value="1.3742870642915412" />
-      <entry key="S2" value="2.9298259610532975" />
-      <entry key="S5" value="3.9519053349450055" />
-      <entry key="S10" value="4.429212875208143" />
-      <entry key="S30" value="4.798203899909526" />
-      <entry key="S60" value="4.904664873132039" />
-      <entry key="M2" value="5.067562850024768" />
-      <entry key="M5" value="5.626526443645208" />
-      <entry key="M10" value="6.127387315280178" />
-      <entry key="M15" value="6.366208818717763" />
-      <entry key="M30" value="6.653722370693647" />
-      <entry key="H1" value="6.818856218733143" />
-      <entry key="H2" value="6.937080633779801" />
-      <entry key="H4" value="7.705189846458498" />
-      <entry key="D1" value="18.08360346368823" />
-      <entry key="W1" value="24.592621287430486" />
+      <entry key="MS100" value="1.613130403123546" />
+      <entry key="MS500" value="3.815119762261269" />
+      <entry key="S2" value="6.01635482632884" />
+      <entry key="S5" value="8.182377615156172" />
+      <entry key="S10" value="12.788630858060568" />
+      <entry key="S30" value="28.79433246192234" />
+      <entry key="S60" value="40.90976840404376" />
+      <entry key="M2" value="50.991809966673664" />
+      <entry key="M5" value="59.920775444915066" />
+      <entry key="M10" value="63.93013594202199" />
+      <entry key="M15" value="65.47186674380771" />
+      <entry key="M30" value="67.15167450973442" />
+      <entry key="H1" value="68.05260018098329" />
+      <entry key="H2" value="68.54930978957964" />
+      <entry key="H4" value="69.50267459905858" />
+      <entry key="D1" value="80.03150007498567" />
+      <entry key="W1" value="86.58353599623284" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -107,35 +127,35 @@
       <entry key="S10" value="0.0" />
       <entry key="S30" value="0.0" />
       <entry key="S60" value="0.0" />
-      <entry key="M2" value="2.8014135593516173E-168" />
-      <entry key="M5" value="1.4440052257619787E-67" />
-      <entry key="M10" value="5.374021007409725E-34" />
-      <entry key="M15" value="8.328041880716923E-23" />
-      <entry key="M30" value="1.2905845027224617E-11" />
-      <entry key="H1" value="5.080520641306701E-6" />
-      <entry key="H2" value="0.00318763882457692" />
-      <entry key="H4" value="0.07984533579432593" />
-      <entry key="D1" value="1.1692299239291593" />
-      <entry key="W1" value="1.8523613014981446" />
+      <entry key="M2" value="7.879612804032416E-169" />
+      <entry key="M5" value="8.694003791657665E-68" />
+      <entry key="M10" value="4.169892797346184E-34" />
+      <entry key="M15" value="7.03223303437489E-23" />
+      <entry key="M30" value="1.1859370101814734E-11" />
+      <entry key="H1" value="4.87018892255872E-6" />
+      <entry key="H2" value="0.003120957839947539" />
+      <entry key="H4" value="0.07900579522333623" />
+      <entry key="D1" value="1.167171894439517" />
+      <entry key="W1" value="1.8518951713677505" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.954247405021721" />
-      <entry key="MS500" value="1.3616974644853528" />
-      <entry key="S2" value="2.9237379174874794" />
-      <entry key="S5" value="3.9486905486383255" />
-      <entry key="S10" value="4.427422408542721" />
-      <entry key="S30" value="4.797559769032739" />
-      <entry key="S60" value="4.904335533099235" />
-      <entry key="M2" value="5.0673894428753785" />
-      <entry key="M5" value="5.626443270802522" />
-      <entry key="M10" value="6.127339428188532" />
-      <entry key="M15" value="6.366174884345341" />
-      <entry key="M30" value="6.653704192171759" />
-      <entry key="H1" value="6.818851855004033" />
-      <entry key="H2" value="6.940261281699882" />
-      <entry key="H4" value="7.785005370797977" />
-      <entry key="D1" value="19.25276595217646" />
-      <entry key="W1" value="26.444967352758304" />
+      <entry key="MS100" value="1.5579466776070385" />
+      <entry key="MS500" value="3.7880621367806295" />
+      <entry key="S2" value="6.005549534729446" />
+      <entry key="S5" value="8.174649301335016" />
+      <entry key="S10" value="12.779638235263134" />
+      <entry key="S30" value="28.78635010955514" />
+      <entry key="S60" value="40.90412067516745" />
+      <entry key="M2" value="50.98833808256665" />
+      <entry key="M5" value="59.91916897632235" />
+      <entry key="M10" value="63.92928518169762" />
+      <entry key="M15" value="65.47128746930754" />
+      <entry key="M30" value="67.1513782945596" />
+      <entry key="H1" value="68.0524551748858" />
+      <entry key="H2" value="68.55235322209069" />
+      <entry key="H4" value="69.58161548838113" />
+      <entry key="D1" value="81.19859874195602" />
+      <entry key="W1" value="88.43541509064433" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -157,6 +177,7 @@
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.MCP Project settings loaded": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "git-widget-placeholder": "master",
     "git.auto.fetch.suggestion.counter": "1",
@@ -348,8 +369,8 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-30f59d01ecdd-20b81b3600b3-intellij.indexing.shared.core-IU-263.8311.190" />
-        <option value="bundled-js-predefined-d6986cc7102b-9f26556bf277-JavaScript-IU-263.8311.190" />
+        <option value="bundled-jdk-30f59d01ecdd-c43a25bc677f-intellij.indexing.shared.core-IU-263.9005.84" />
+        <option value="bundled-js-predefined-d6986cc7102b-9f26556bf277-JavaScript-IU-263.9005.84" />
       </set>
     </attachedChunks>
   </component>

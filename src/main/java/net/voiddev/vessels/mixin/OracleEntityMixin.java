@@ -13,8 +13,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class OracleEntityMixin {
     @Inject(method = "getName", at = @At("HEAD"), cancellable = true)
     private void vessels$oracleName(CallbackInfoReturnable<Component> cir) {
-        if (Oracle.isActive(((Player) (Object) this).getUUID())) {
+        Player self = (Player) (Object) this;
+        if (Oracle.isActive(self.getUUID())) {
             cir.setReturnValue(Oracle.name());
+        } else if (Oracle.isHiddenKiller(self.getUUID())) {
+            // An invisible killer: their name in the death message is scrambled.
+            cir.setReturnValue(Component.literal(self.getGameProfile().getName()).withStyle(net.minecraft.ChatFormatting.OBFUSCATED));
         }
     }
 }

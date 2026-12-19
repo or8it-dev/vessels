@@ -96,7 +96,7 @@ object LightVessel : Vessel(VesselType.LIGHT) {
     private fun burn(level: ServerLevel, casterId: UUID, center: Vec3, radius: Double) {
         val caster = level.server.playerList.getPlayer(casterId)
         val box = AABB(center.x - radius, center.y - 1.0, center.z - radius, center.x + radius, center.y + BEAM_HEIGHT, center.z + radius)
-        val source = if (caster != null) level.damageSources().playerAttack(caster) else level.damageSources().magic()
+        val source = AbilityDamage.source(level, "light_beam", caster)
         for (e in level.getEntitiesOfClass(LivingEntity::class.java, box)) {
             if (e === caster || e is ArmorStand || !e.isAlive) continue
             val dx = e.x - center.x

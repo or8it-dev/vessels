@@ -148,20 +148,15 @@ object Events {
     fun canGlideSmash(entity: LivingEntity): Boolean =
         entity is Player && entity.isFallFlying && SkillEffects.has(entity, "light.mace_glide")
 
-    /** True unless [stack] is a deity weapon of a deity [player] does not serve. Client side and creative always pass. */
+    /** Anyone can pick up, hold and take deity weapons now (only crafting and the powers stay with the right vessel). */
     @JvmStatic
-    fun canHandle(player: net.minecraft.world.entity.player.Player, stack: ItemStack): Boolean {
-        val weapon = stack.item as? net.voiddev.vessels.item.DeityWeaponItem ?: return true
-        if (player.level().isClientSide) return true
-        return VesselManager.typeOf(player) == weapon.vessel
-    }
+    fun canHandle(player: net.minecraft.world.entity.player.Player, stack: ItemStack): Boolean = true
 
-    /** Crafting a deity weapon: right vessel AND (if the config says so) the "Unlock crafting" skill. */
+    /** Crafting a deity weapon: anyone can, as long as that weapon is not already made / being ritualed. */
     @JvmStatic
     fun canCraft(player: net.minecraft.world.entity.player.Player, stack: ItemStack): Boolean {
         val weapon = stack.item as? net.voiddev.vessels.item.DeityWeaponItem ?: return true
         if (player.level().isClientSide) return true
-        if (!canTake(player, stack)) return false
         if (!net.voiddev.vessels.core.Rituals.mayCraft(player, weapon.vessel)) return false
         // Allowed: the weapon is turned into a ritual a tick later instead of being kept.
         net.voiddev.vessels.core.Rituals.markCrafting(player, weapon.vessel)

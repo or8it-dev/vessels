@@ -357,24 +357,7 @@ object Rituals {
                 20 * 60 * 20, 10 * 60 * 20, 5 * 60 * 20, 60 * 20 -> milestone(server, v, s, s.ticks / 1200)
             }
         }
-        if (server.tickCount % 20 == 0) dropForeign(server)
         if (server.tickCount % 1200 == 0) save(server)
-    }
-
-    /** A deity weapon in the hands of someone who isn't that deity's vessel (they changed vessel, were handed it, ...) falls to the ground. */
-    private fun dropForeign(server: MinecraftServer) {
-        for (p in server.playerList.players) {
-            val inv = p.inventory
-            for (i in 0 until inv.containerSize) {
-                val st = inv.getItem(i)
-                val w = st.item as? DeityWeaponItem ?: continue
-                if (VesselManager.typeOf(p) == w.vessel) continue
-                inv.setItem(i, ItemStack.EMPTY)
-                val e = p.drop(st, false) ?: continue
-                e.setUnlimitedLifetime()
-                e.setPickUpDelay(60)
-            }
-        }
     }
 
     /** After a weapon item entity was destroyed: if nobody has the weapon any more, it may be forged again. */

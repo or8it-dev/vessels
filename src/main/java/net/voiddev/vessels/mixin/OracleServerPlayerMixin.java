@@ -18,4 +18,18 @@ public abstract class OracleServerPlayerMixin {
             cir.setReturnValue(Oracle.name());
         }
     }
+
+    /** Kill someone while invisible and your name in the death message is obfuscated. */
+    @Inject(method = "die", at = @At("HEAD"))
+    private void vessels$hideKillerStart(net.minecraft.world.damagesource.DamageSource source, org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci) {
+        if (source.getEntity() instanceof net.minecraft.world.entity.player.Player killer
+                && killer.hasEffect(net.minecraft.world.effect.MobEffects.INVISIBILITY)) {
+            Oracle.hideKiller(killer.getUUID());
+        }
+    }
+
+    @Inject(method = "die", at = @At("RETURN"))
+    private void vessels$hideKillerEnd(net.minecraft.world.damagesource.DamageSource source, org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci) {
+        Oracle.hideKiller(null);
+    }
 }

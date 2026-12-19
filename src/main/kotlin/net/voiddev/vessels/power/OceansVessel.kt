@@ -47,6 +47,14 @@ object OceansVessel : Vessel(VesselType.OCEANS) {
         val look = player.lookAngle
         player.deltaMovement = look.scale(VesselsConfig.DASH_SPEED.get() + SkillEffects.value(player, "oceans.dash_speed"))
         player.hurtMarked = true // makes the server push the new velocity to the client
+        val dashDamage = SkillEffects.value(player, "oceans.dash_damage")
+        if (dashDamage > 0.0) {
+            val area = player.boundingBox.inflate(3.0).move(look.scale(3.0))
+            for (e in player.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.LivingEntity::class.java, area)) {
+                if (e === player || e is net.minecraft.world.entity.decoration.ArmorStand || !e.isAlive) continue
+                e.hurt(AbilityDamage.source(player.serverLevel(), "oceans_dash", player), dashDamage.toFloat())
+            }
+        }
         player.resetFallDistance()
         player.startAutoSpinAttack(10, 0f, ItemStack.EMPTY) // the riptide spin animation
         val level = player.serverLevel()

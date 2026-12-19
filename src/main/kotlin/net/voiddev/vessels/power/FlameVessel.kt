@@ -95,10 +95,7 @@ object FlameVessel : Vessel(VesselType.FLAME) {
         val angle = (VesselsConfig.BREATH_ANGLE.get() + SkillEffects.value(player, "flame.breath_angle")).coerceAtMost(90.0)
         val minDot = cos(Math.toRadians(angle))
         val damage = (VesselsConfig.BREATH_DAMAGE.get() + SkillEffects.value(player, "flame.breath_damage")).toFloat()
-        val source = DamageSource(
-            level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.IN_FIRE),
-            player, player
-        )
+        val source = AbilityDamage.source(level, "flame_breath", player)
         val box = player.boundingBox.inflate(range)
         // One AABB query instead of scanning a sphere, then cheap math before the costly line-of-sight ray.
         for (target in level.getEntitiesOfClass(LivingEntity::class.java, box)) {

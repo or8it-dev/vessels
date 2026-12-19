@@ -194,7 +194,7 @@ object BloodVessel : Vessel(VesselType.BLOOD) {
         firingBeam = true
         try {
             // Indirect magic ignores armor.
-            target.hurt(level.damageSources().indirectMagic(player, player), charge.toFloat() * (1f + (SkillEffects.value(player, "blood.brimstone_damage") / 100.0).toFloat()))
+            target.hurt(AbilityDamage.source(level, "brimstone", player), charge.toFloat() * (1f + (SkillEffects.value(player, "blood.brimstone_damage") / 100.0).toFloat()))
             val slow = SkillEffects.value(player, "blood.brimstone_slow")
             if (slow > 0.0) target.addEffect(net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, (slow * 20).toInt().coerceAtLeast(1), 2))
         } finally {

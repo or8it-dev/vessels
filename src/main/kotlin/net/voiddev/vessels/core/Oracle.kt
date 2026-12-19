@@ -20,6 +20,11 @@ object Oracle {
 
     @JvmStatic fun isActive(id: UUID): Boolean = active.contains(id)
 
+    /** Set only while a death message is being made: the invisible killer whose name must show scrambled. */
+    @Volatile private var hiddenKiller: UUID? = null
+    @JvmStatic fun hideKiller(id: UUID?) { hiddenKiller = id }
+    @JvmStatic fun isHiddenKiller(id: UUID): Boolean = hiddenKiller == id
+
     @JvmStatic fun name(): Component {
         val text = nameText
         if (cachedFor != text) { cached = parse(text); cachedFor = text }

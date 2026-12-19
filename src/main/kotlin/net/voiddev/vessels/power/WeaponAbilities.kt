@@ -72,9 +72,9 @@ object WeaponAbilities {
             it !== p && it.isAlive && !it.isSpectator && it !is ArmorStand
         }
 
-    private fun magic(p: ServerPlayer, t: LivingEntity, amount: Float) {
+    private fun magic(p: ServerPlayer, t: LivingEntity, amount: Float, id: String = "ability") {
         busy = true
-        try { t.hurt(p.serverLevel().damageSources().indirectMagic(p, p), amount) } finally { busy = false }
+        try { t.hurt(AbilityDamage.source(p.serverLevel(), id, p), amount) } finally { busy = false }
     }
 
     private fun fx(e: LivingEntity, eff: Holder<MobEffect>, ticks: Int, amp: Int = 0) {
@@ -159,7 +159,7 @@ object WeaponAbilities {
         Ability(VesselType.LIGHT, "sunbeam_slash", "Sunbeam Slash", "A crescent of light cuts through everything in front of you.", 160) { p ->
             val dir = p.lookAngle
             for (t in along(p, dir, 14.0, 1.3)) {
-                magic(p, t, if (t.type.`is`(net.minecraft.tags.EntityTypeTags.UNDEAD)) 12f else 8f)
+                magic(p, t, if (t.type.`is`(net.minecraft.tags.EntityTypeTags.UNDEAD)) 12f else 8f, "sunbeam_slash")
                 if (t.type.`is`(net.minecraft.tags.EntityTypeTags.UNDEAD)) t.igniteForSeconds(4f)
             }
             trail(p, dir, 14.0, ParticleTypes.END_ROD, 0.5)
@@ -193,7 +193,7 @@ object WeaponAbilities {
                 p.health = p.health - 2f
                 val look = flat(p.lookAngle)
                 val hit = near(p, 4.5).filter { flat(it.position().subtract(p.position())).dot(look) > 0.1 }
-                for (t in hit) { magic(p, t, 7f); push(t, Vec3(look.x * 0.5, 0.3, look.z * 0.5)) }
+                for (t in hit) { magic(p, t, 7f, "blood_cleave"); push(t, Vec3(look.x * 0.5, 0.3, look.z * 0.5)) }
                 if (hit.size >= 2) p.heal(minOf(8f, 2f + hit.size * 2f))
                 puff(p, net.voiddev.vessels.registry.ModParticles.BLOOD_MOTE, 60, 1.6, p.position().add(look.scale(2.0)).add(0.0, 1.0, 0.0))
                 puff(p, ParticleTypes.SWEEP_ATTACK, 3, 1.0, p.position().add(look.scale(2.0)).add(0.0, 1.0, 0.0))
@@ -207,7 +207,7 @@ object WeaponAbilities {
             p.fallDistance = 0f
             repeat(p, 5, 3) {
                 puff(p, net.voiddev.vessels.registry.ModParticles.BLOOD_MOTE, 10, 0.3)
-                for (t in near(p, 2.2)) { magic(p, t, 3f); p.heal(1f); fx(t, MobEffects.WEAKNESS, 40) }
+                for (t in near(p, 2.2)) { magic(p, t, 3f, "blood_leap"); p.heal(1f); fx(t, MobEffects.WEAKNESS, 40) }
             }
             sound(p, SoundEvents.RAVAGER_ROAR, 1.2f, 1.2f)
             true
@@ -215,7 +215,7 @@ object WeaponAbilities {
         // Earth mace
         Ability(VesselType.EARTH, "earth_slam", "Earth Slam", "Slam the ground: damages and launches everything around you, stone bursts up.", 240) { p ->
             for (t in near(p, 6.0)) {
-                magic(p, t, 9f)
+                magic(p, t, 9f, "earth_slam")
                 val away = flat(t.position().subtract(p.position()))
                 push(t, Vec3(away.x * 0.5, 0.9, away.z * 0.5))
             }
@@ -234,7 +234,7 @@ object WeaponAbilities {
             for (i in 1..6) Scheduler.runLater(i * 2) {
                 if (p.isAlive) {
                     SecondaryAbilities.spike(p.serverLevel(), BlockPos.containing(p.position().subtract(dir.scale(2.5))), 2, 0)
-                    for (t in near(p, 2.5)) { magic(p, t, 3f); push(t, Vec3(t.deltaMovement.x, 0.5, t.deltaMovement.z)) }
+                    for (t in near(p, 2.5)) { magic(p, t, 3f, "rockslide_dash"); push(t, Vec3(t.deltaMovement.x, 0.5, t.deltaMovement.z)) }
                 }
             }
             sound(p, SoundEvents.STONE_BREAK, 0.6f)
@@ -246,7 +246,7 @@ object WeaponAbilities {
             for (i in -2..2) {
                 val dir = look.yRot((i * 9.0 * Math.PI / 180.0).toFloat())
                 val first = along(p, dir, 22.0, 0.5).minByOrNull { it.distanceToSqr(p) }
-                if (first != null) { magic(p, first, 5f); fx(first, MobEffects.MOVEMENT_SLOWDOWN, 50, 1) }
+                if (first != null) { magic(p, first, 5f, "tidal_volley"); fx(first, MobEffects.MOVEMENT_SLOWDOWN, 50, 1) }
                 trail(p, dir, 22.0, ParticleTypes.BUBBLE_POP, 0.8)
                 trail(p, dir, 22.0, ParticleTypes.SPLASH, 1.6)
             }
@@ -260,7 +260,7 @@ object WeaponAbilities {
             fx(p, MobEffects.DOLPHINS_GRACE, 40)
             ModNetwork.toNear(p.serverLevel(), p.position(), FxPayload(FxKind.OCEAN_DASH, p.id, p.position(), p.position(), 0f, 12))
             repeat(p, 6, 2) {
-                for (t in near(p, 2.5)) { magic(p, t, 3f); fx(t, MobEffects.MOVEMENT_SLOWDOWN, 40, 1) }
+                for (t in near(p, 2.5)) { magic(p, t, 3f, "riptide_dash"); fx(t, MobEffects.MOVEMENT_SLOWDOWN, 40, 1) }
                 puff(p, ParticleTypes.SPLASH, 25, 0.8)
             }
             sound(p, SoundEvents.PLAYER_SPLASH_HIGH_SPEED, 0.9f)
@@ -273,7 +273,7 @@ object WeaponAbilities {
             for (t in caught) fx(t, MobEffects.LEVITATION, 60, 2)
             repeat(p, 12, 5) { puff(p, ParticleTypes.REVERSE_PORTAL, 25, 2.5, c) }
             Scheduler.runLater(62) {
-                for (t in caught) if (t.isAlive) { push(t, Vec3(t.deltaMovement.x, -1.3, t.deltaMovement.z)); if (p.isAlive) magic(p, t, 4f) }
+                for (t in caught) if (t.isAlive) { push(t, Vec3(t.deltaMovement.x, -1.3, t.deltaMovement.z)); if (p.isAlive) magic(p, t, 4f, "gravity_shift") }
             }
             sound(p, SoundEvents.ENDERMAN_TELEPORT, 0.5f)
             true
@@ -294,7 +294,7 @@ object WeaponAbilities {
                 for (k in 0..8) lvl.sendParticles(ParticleTypes.END_ROD, c.x, c.y + 10.0 - k, c.z, 4, 0.3, 0.1, 0.3, 0.02)
                 lvl.sendParticles(ParticleTypes.EXPLOSION, c.x, c.y + 0.3, c.z, 1, 1.5, 0.1, 1.5, 0.0)
                 lvl.playSound(null, c.x, c.y, c.z, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.PLAYERS, 1.4f, 0.6f)
-                if (p.isAlive) for (t in near(p, 3.5, c)) magic(p, t, 5f)
+                if (p.isAlive) for (t in near(p, 3.5, c)) magic(p, t, 5f, "sky_orb")
             }
             sound(p, SoundEvents.BEACON_POWER_SELECT, 1.8f)
             true
@@ -303,7 +303,7 @@ object WeaponAbilities {
         Ability(VesselType.FLAME, "flame_beam", "Flame Beam", "Hold a searing beam of fire on whatever you look at for 2 seconds.", 400) { p ->
             repeat(p, 20, 2) {
                 val dir = p.lookAngle
-                for (t in along(p, dir, 14.0, 0.9)) { magic(p, t, 1f); t.igniteForSeconds(4f) }
+                for (t in along(p, dir, 14.0, 0.9)) { magic(p, t, 1f, "flame_beam"); t.igniteForSeconds(4f) }
                 trail(p, dir, 14.0, ParticleTypes.FLAME, 0.5)
                 if (p.tickCount % 3 == 0) trail(p, dir, 14.0, ParticleTypes.SMALL_FLAME, 1.0)
                 sound(p, SoundEvents.FIRECHARGE_USE, 1.3f, 0.5f)
@@ -316,7 +316,7 @@ object WeaponAbilities {
             p.fallDistance = 0f
             fx(p, MobEffects.FIRE_RESISTANCE, 60)
             repeat(p, 8, 2) {
-                for (t in near(p, 2.5)) { t.igniteForSeconds(5f); magic(p, t, 3f) }
+                for (t in near(p, 2.5)) { t.igniteForSeconds(5f); magic(p, t, 3f, "fire_dash") }
                 puff(p, ParticleTypes.FLAME, 25, 0.5); puff(p, ParticleTypes.LAVA, 3, 0.4)
             }
             sound(p, SoundEvents.BLAZE_SHOOT, 1.2f)
@@ -374,7 +374,7 @@ object WeaponAbilities {
             VesselType.LIGHT -> if (melee) {
                 val undead = victim.type.`is`(net.minecraft.tags.EntityTypeTags.UNDEAD)
                 val day = p.serverLevel().isDay && p.serverLevel().canSeeSky(p.blockPosition())
-                if (undead || day) { magic(p, victim, if (undead) 5f else 2f); puff(p, ParticleTypes.END_ROD, 8, 0.3, victim.position().add(0.0, 1.0, 0.0)) }
+                if (undead || day) { magic(p, victim, if (undead) 5f else 2f, "holy_light"); puff(p, ParticleTypes.END_ROD, 8, 0.3, victim.position().add(0.0, 1.0, 0.0)) }
             }
             VesselType.BLOOD -> if (melee) { p.heal(taken * 0.2f); puff(p, net.voiddev.vessels.registry.ModParticles.BLOOD_MOTE, 6, 0.3, victim.position().add(0.0, 1.0, 0.0)) }
             VesselType.EARTH -> if (melee && p.random.nextFloat() < 0.25f) {
