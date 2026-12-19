@@ -5,7 +5,54 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b8dc666c-4828-435a-a2a7-2718402aded1" name="Changes" comment="Fixed errors and polishing" />
+    <list default="true" id="b8dc666c-4828-435a-a2a7-2718402aded1" name="Changes" comment="Fixed errors and polishing">
+      <change beforePath="$PROJECT_DIR$/.gradle/9.8.0/checksums/checksums.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.8.0/checksums/checksums.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/9.8.0/checksums/md5-checksums.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.8.0/checksums/md5-checksums.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/9.8.0/checksums/sha1-checksums.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.8.0/checksums/sha1-checksums.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/9.8.0/executionHistory/executionHistory.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.8.0/executionHistory/executionHistory.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/9.8.0/executionHistory/executionHistory.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.8.0/executionHistory/executionHistory.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/9.8.0/fileHashes/fileHashes.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.8.0/fileHashes/fileHashes.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/9.8.0/fileHashes/fileHashes.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.8.0/fileHashes/fileHashes.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/9.8.0/fileHashes/resourceHashesCache.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.8.0/fileHashes/resourceHashesCache.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/kotlin/main/net/voiddev/vessels/core/VesselManager.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/kotlin/main/net/voiddev/vessels/core/VesselManager.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/kotlin/main/net/voiddev/vessels/power/WeaponAbilities$Ability.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/kotlin/main/net/voiddev/vessels/power/WeaponAbilities$Ability.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/kotlin/main/net/voiddev/vessels/power/WeaponAbilities$Passive.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/kotlin/main/net/voiddev/vessels/power/WeaponAbilities$Passive.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/kotlin/main/net/voiddev/vessels/power/WeaponAbilities.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/kotlin/main/net/voiddev/vessels/power/WeaponAbilities.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/inputs/source-to-output.tab" beforeDir="false" afterPath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/inputs/source-to-output.tab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.values.at" beforeDir="false" afterPath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.values.at" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab" beforeDir="false" afterPath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab.values.at" beforeDir="false" afterPath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab.values.at" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab" beforeDir="false" afterPath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab.values.at" beforeDir="false" afterPath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab.values.at" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab" beforeDir="false" afterPath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.values.at" beforeDir="false" afterPath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.values.at" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab" beforeDir="false" afterPath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.values" beforeDir="false" afterPath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.values" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.values.at" beforeDir="false" afterPath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.values.at" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.values.s" beforeDir="false" afterPath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.values.s" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab" beforeDir="false" afterPath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.values.at" beforeDir="false" afterPath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.values.at" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/counters.tab" beforeDir="false" afterPath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/counters.tab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/file-to-id.tab" beforeDir="false" afterPath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/file-to-id.tab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/file-to-id.tab.values.at" beforeDir="false" afterPath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/file-to-id.tab.values.at" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/id-to-file.tab" beforeDir="false" afterPath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/id-to-file.tab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.keystream" beforeDir="false" afterPath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.keystream" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.keystream.len" beforeDir="false" afterPath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.keystream.len" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.len" beforeDir="false" afterPath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.len" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.values.at" beforeDir="false" afterPath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.values.at" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/id-to-file.tab_i" beforeDir="false" afterPath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/id-to-file.tab_i" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/lookups.tab" beforeDir="false" afterPath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/lookups.tab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/lookups.tab.values" beforeDir="false" afterPath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/lookups.tab.values" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/lookups.tab.values.at" beforeDir="false" afterPath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/lookups.tab.values.at" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/lookups.tab.values.s" beforeDir="false" afterPath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/lookups.tab.values.s" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/last-build.bin" beforeDir="false" afterPath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/last-build.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/problems/problems-report.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/problems/problems-report.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/net/voiddev/vessels/client/Keybinds.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/net/voiddev/vessels/client/Keybinds.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/net/voiddev/vessels/core/VesselManager.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/net/voiddev/vessels/core/VesselManager.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/net/voiddev/vessels/power/WeaponAbilities.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/net/voiddev/vessels/power/WeaponAbilities.kt" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -82,23 +129,23 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0031533288278114" />
-      <entry key="MS500" value="1.5716208786907715" />
-      <entry key="S2" value="3.497132550982676" />
-      <entry key="S5" value="5.050189240286438" />
-      <entry key="S10" value="5.894614999005612" />
-      <entry key="S30" value="7.324708401271723" />
-      <entry key="S60" value="9.872270555407114" />
-      <entry key="M2" value="13.60955224334678" />
-      <entry key="M5" value="25.770005173397784" />
-      <entry key="M10" value="55.58973394867646" />
-      <entry key="M15" value="88.43361251720859" />
-      <entry key="M30" value="164.59903241167453" />
-      <entry key="H1" value="238.9981358944537" />
-      <entry key="H2" value="292.3638205426084" />
-      <entry key="H4" value="325.1214150246603" />
-      <entry key="D1" value="365.36568190001645" />
-      <entry key="W1" value="377.59759241227823" />
+      <entry key="MS100" value="1.0008988091130908" />
+      <entry key="MS500" value="1.2919728779952349" />
+      <entry key="S2" value="2.634675335824648" />
+      <entry key="S5" value="5.426214188687647" />
+      <entry key="S10" value="8.626978751204412" />
+      <entry key="S30" value="14.728990716191388" />
+      <entry key="S60" value="20.929154526774365" />
+      <entry key="M2" value="27.663721054884338" />
+      <entry key="M5" value="35.044283122066815" />
+      <entry key="M10" value="46.235164011129385" />
+      <entry key="M15" value="64.4577198733998" />
+      <entry key="M30" value="128.8406809092288" />
+      <entry key="H1" value="216.20520621174256" />
+      <entry key="H2" value="291.4574724154095" />
+      <entry key="H4" value="341.9517534522818" />
+      <entry key="D1" value="401.6971144532943" />
+      <entry key="W1" value="417.90469369655585" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -108,35 +155,35 @@
       <entry key="S10" value="0.0" />
       <entry key="S30" value="0.0" />
       <entry key="S60" value="0.0" />
-      <entry key="M2" value="3.6292576928634964E-177" />
-      <entry key="M5" value="4.022953352349035E-71" />
-      <entry key="M10" value="8.969897404608541E-36" />
-      <entry key="M15" value="5.439199369373328E-24" />
-      <entry key="M30" value="3.2982417474478296E-12" />
-      <entry key="H1" value="2.568362022299942E-6" />
-      <entry key="H2" value="0.002266434212861998" />
-      <entry key="H4" value="0.06732658037492172" />
-      <entry key="D1" value="1.1364650626571995" />
-      <entry key="W1" value="1.8448552426500673" />
+      <entry key="M2" value="3.648668829139841E-181" />
+      <entry key="M5" value="1.0126786476305514E-72" />
+      <entry key="M10" value="1.423150415102323E-36" />
+      <entry key="M15" value="1.5940815302156445E-24" />
+      <entry key="M30" value="1.7855427821758496E-12" />
+      <entry key="H1" value="1.8897316092462703E-6" />
+      <entry key="H2" value="0.0019440841586757709" />
+      <entry key="H4" value="0.06235517874815243" />
+      <entry key="D1" value="1.1220281455614198" />
+      <entry key="W1" value="1.8414888923668375" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9490684192085768" />
-      <entry key="MS500" value="1.5563215095515524" />
-      <entry key="S2" value="3.4863612445274694" />
-      <entry key="S5" value="5.042072466300386" />
-      <entry key="S10" value="5.889383537723135" />
-      <entry key="S30" value="7.322512639366629" />
-      <entry key="S60" value="9.870946078402094" />
-      <entry key="M2" value="13.608737205334346" />
-      <entry key="M5" value="25.769461091782254" />
-      <entry key="M10" value="55.58912207295877" />
-      <entry key="M15" value="88.43291175768994" />
-      <entry key="M30" value="164.59831118742764" />
-      <entry key="H1" value="238.99758789020672" />
-      <entry key="H2" value="292.36574069841953" />
-      <entry key="H4" value="325.18852504743387" />
-      <entry key="D1" value="366.5020462593173" />
-      <entry key="W1" value="379.44242737300135" />
+      <entry key="MS100" value="0.9469138864397144" />
+      <entry key="MS500" value="1.2781253928563623" />
+      <entry key="S2" value="2.6280433041002924" />
+      <entry key="S5" value="5.420991460297501" />
+      <entry key="S10" value="8.622892284973588" />
+      <entry key="S30" value="14.726641582321236" />
+      <entry key="S60" value="20.927438646764866" />
+      <entry key="M2" value="27.662561272323877" />
+      <entry key="M5" value="35.04368264668969" />
+      <entry key="M10" value="46.23474564599392" />
+      <entry key="M15" value="64.4572933473015" />
+      <entry key="M30" value="128.84017618831132" />
+      <entry key="H1" value="216.2047448963653" />
+      <entry key="H2" value="291.4590901689529" />
+      <entry key="H4" value="342.0138933499021" />
+      <entry key="D1" value="402.8190407136165" />
+      <entry key="W1" value="419.74616199219565" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{

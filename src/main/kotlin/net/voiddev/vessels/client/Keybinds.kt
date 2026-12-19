@@ -33,7 +33,7 @@ object Keybinds {
         KeyMapping("key.vessels.cycle", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_H, CATEGORY)
     )
 
-    /** Weapon abilities 1-3: only do anything while a deity weapon of your vessel is in your main hand. */
+    /** Weapon abilities 1-3: use the deity weapon in your main hand, regardless of your vessel. */
     val WEAPON: List<KeyMapping> = listOf(GLFW.GLFW_KEY_Z, GLFW.GLFW_KEY_X, GLFW.GLFW_KEY_C).mapIndexed { i, key ->
         KeyBindingHelper.registerKeyBinding(KeyMapping("key.vessels.weapon${i + 1}", InputConstants.Type.KEYSYM, key, CATEGORY))
     }

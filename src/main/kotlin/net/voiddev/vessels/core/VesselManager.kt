@@ -152,7 +152,7 @@ object VesselManager {
             if (!player.isAlive || player.isSpectator) continue
             val vessel = vesselOf(player) ?: continue
             vessel.tick(player, tickCount)
-            net.voiddev.vessels.power.WeaponAbilities.tick(player, vessel.type)
+            net.voiddev.vessels.power.WeaponAbilities.tick(player)
             if ((tickCount + player.id) % 20 == 0) {
                 vessel.tickSecond(player)
                 net.voiddev.vessels.skills.SkillEffects.tickSecond(player)

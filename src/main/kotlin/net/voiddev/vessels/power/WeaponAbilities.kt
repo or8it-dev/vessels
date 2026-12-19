@@ -26,7 +26,6 @@ import net.minecraft.world.phys.HitResult
 import net.minecraft.world.phys.Vec3
 import net.voiddev.vessels.core.Mods
 import net.voiddev.vessels.core.Scheduler
-import net.voiddev.vessels.core.VesselManager
 import net.voiddev.vessels.core.VesselType
 import net.voiddev.vessels.item.DeityWeaponItem
 import net.voiddev.vessels.network.FxKind
@@ -39,7 +38,7 @@ import java.util.UUID
 /**
  * Powers of the six deity weapons. Each weapon has one passive (applied on hit while you hold it) and two or three
  * actives, fired with the Weapon 1 / 2 / 3 keys while the weapon is in your main hand. Cooldowns are per ability
- * and honour the "any.cooldown" skill effect. Only the owning vessel can ever hold its weapon, so no extra check.
+ * and honour the "any.cooldown" skill effect. Weapon abilities follow the weapon being held, regardless of the player's vessel.
  */
 object WeaponAbilities {
     class Ability(
@@ -326,11 +325,9 @@ object WeaponAbilities {
 
     fun forVessel(v: VesselType?): List<Ability> = if (v == null) emptyList() else all.filter { it.vessel == v }
 
-    /** The deity weapon in the player's main hand, if it belongs to their vessel. */
-    fun held(p: net.minecraft.world.entity.player.Player, vessel: VesselType?): DeityWeaponItem? {
-        val item = p.mainHandItem.item as? DeityWeaponItem ?: return null
-        return if (item.vessel == vessel) item else null
-    }
+    /** The deity weapon in the player's main hand, regardless of their vessel. */
+    fun held(p: net.minecraft.world.entity.player.Player): DeityWeaponItem? =
+        p.mainHandItem.item as? DeityWeaponItem
 
     // ---- using -------------------------------------------------------------------------------------------------
 
@@ -352,10 +349,10 @@ object WeaponAbilities {
 
     // ---- passives ----------------------------------------------------------------------------------------------
 
-    private fun heldAnyHand(p: ServerPlayer, vessel: VesselType?): DeityWeaponItem? {
+    private fun heldAnyHand(p: ServerPlayer): DeityWeaponItem? {
         for (stack in listOf(p.mainHandItem, p.offhandItem)) {
             val item = stack.item as? DeityWeaponItem ?: continue
-            if (item.vessel == vessel) return item
+            return item
         }
         return null
     }
@@ -365,8 +362,7 @@ object WeaponAbilities {
         if (busy || taken <= 0f) return
         val p = source.entity as? ServerPlayer ?: return
         if (p === victim) return
-        val vessel = VesselManager.typeOf(p) ?: return
-        val w = heldAnyHand(p, vessel) ?: return
+        val w = heldAnyHand(p) ?: return
         val melee = source.`is`(DamageTypes.PLAYER_ATTACK)
         val bolt = source.directEntity is AbstractArrow
         when (w.vessel) {
@@ -393,8 +389,8 @@ object WeaponAbilities {
     }
 
     /** Every tick: the spear's extra reach while it is in hand. */
-    fun tick(p: ServerPlayer, vessel: VesselType?) {
-        val reach = if (held(p, vessel)?.vessel == VesselType.FLAME) 2.5 else 0.0
+    fun tick(p: ServerPlayer) {
+        val reach = if (held(p)?.vessel == VesselType.FLAME) 2.5 else 0.0
         Mods.set(p, Attributes.ENTITY_INTERACTION_RANGE, "weapon_reach", reach, Operation.ADD_VALUE)
     }
 
