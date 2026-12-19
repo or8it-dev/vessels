@@ -46,6 +46,8 @@ import net.voiddev.vessels.world.EarthWalls
  */
 object Events {
     fun register() {
+        net.voiddev.vessels.core.GlobalWeaponLimits.register()
+
         // ---- server lifecycle / join / leave --------------------------------------------------------------------
         ServerTickEvents.END_SERVER_TICK.register { server ->
             Scheduler.tick()

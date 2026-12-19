@@ -5,6 +5,7 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking
 import net.minecraft.client.Minecraft
 import net.minecraft.client.renderer.texture.DynamicTexture
 import net.minecraft.client.resources.PlayerSkin
+import net.minecraft.network.chat.contents.TranslatableContents
 import net.minecraft.resources.ResourceLocation
 import net.voiddev.vessels.core.Oracle
 import net.voiddev.vessels.network.OracleSkinPayload
@@ -20,9 +21,10 @@ object OracleClient {
     private var skin: PlayerSkin? = null
 
     fun register() {
-        // Every system line (join/leave, deaths, advancements, /msg ...) that names an Oracle shows the Oracle name instead.
+        // Other system lines (deaths, advancements, /msg ...) that name an Oracle show the Oracle name instead.
         net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents.MODIFY_GAME.register { message, _ ->
-            if (Oracle.active.isEmpty()) message
+            val translationKey = (message.contents as? TranslatableContents)?.key
+            if (translationKey == "multiplayer.player.joined" || translationKey == "multiplayer.player.left" || Oracle.active.isEmpty()) message
             else {
                 val conn = Minecraft.getInstance().connection
                 val names = Oracle.active.mapNotNull { conn?.getPlayerInfo(it)?.profile?.name }

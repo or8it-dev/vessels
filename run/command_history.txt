@@ -36,3 +36,4 @@
 /oracle
 /time set day
 /enchant Player669 minecraft:wind_burst 2
+/enchant Player58 minecraft:wind_burst 1

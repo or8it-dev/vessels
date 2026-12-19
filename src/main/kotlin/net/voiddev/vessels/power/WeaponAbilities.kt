@@ -335,8 +335,7 @@ object WeaponAbilities {
     // ---- using -------------------------------------------------------------------------------------------------
 
     fun use(p: ServerPlayer, slot: Int) {
-        val vessel = VesselManager.typeOf(p)
-        val w = held(p, vessel) ?: return
+        val w = p.mainHandItem.item as? DeityWeaponItem ?: return
         val a = forVessel(w.vessel).getOrNull(slot) ?: return
         val map = cooldownEnd.getOrPut(p.uuid) { HashMap() }
         val now = p.level().gameTime
@@ -346,7 +345,7 @@ object WeaponAbilities {
         if (!a.run(p)) return
         ModNetwork.toNear(p.serverLevel(), from, FxPayload(FxKind.WEAPON, p.id, from, aim(p, 14.0), 0f, all.indexOf(a)))
         val less = (SkillEffects.value(p, "any.cooldown") / 100.0).coerceIn(0.0, 0.9)
-        val len = (a.cooldown * (1.0 - less)).toInt().coerceAtLeast(1)
+        val len = ((a.cooldown + 400) * (1.0 - less)).toInt().coerceAtLeast(1)
         map[a.id] = now + len
         ModNetwork.toPlayer(p, WeaponCdPayload(all.indexOf(a), len))
     }

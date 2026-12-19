@@ -2,9 +2,10 @@ package net.voiddev.vessels.client
 
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphics
+import net.voiddev.vessels.item.DeityWeaponItem
 import net.voiddev.vessels.power.WeaponAbilities
 
-/** Bottom-left panel (the mirror of the vessel HUD): only shown while you hold your vessel's deity weapon. */
+/** Bottom-left panel (the mirror of the vessel HUD): shown while you hold a deity weapon. */
 object WeaponHud {
     private const val W = 132
 
@@ -12,8 +13,8 @@ object WeaponHud {
         val mc = Minecraft.getInstance()
         val player = mc.player ?: return
         if (mc.options.hideGui) return
-        val type = ClientState.vessel ?: return
-        if (WeaponAbilities.held(player, type) == null) return
+        val weapon = player.mainHandItem.item as? DeityWeaponItem ?: return
+        val type = weapon.vessel
         val list = WeaponAbilities.forVessel(type)
         val passive = WeaponAbilities.passives[type]
         val rows = list.size
