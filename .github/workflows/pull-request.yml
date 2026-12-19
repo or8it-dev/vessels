@@ -1,0 +1,38 @@
+name: Build Pull Request
+
+on: [ pull_request ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: 8.14.3
+
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Build
+        run: ./gradlew build
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: pull-request-build
+          path: build/libs/
+
+      - name: Build
+        run: |
+          if [ -f ./gradlew ]; then chmod +x ./gradlew; GRADLE=./gradlew; else GRADLE=gradle; fi
+          $GRADLE build

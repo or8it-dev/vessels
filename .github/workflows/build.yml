@@ -1,0 +1,133 @@
+name: Build
+
+# push to master : builds, then publishes the jar to a rolling "dev" prerelease,
+#                  replaced on every push
+# push of v*     : builds, then publishes a permanent release for that tag
+
+on:
+  push:
+    branches: [main, master]
+    tags: ["v*"]
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v5
+        with:
+          # No Gradle wrapper in this project yet; once ./gradlew exists it is used instead.
+          gradle-version: 8.14.3
+
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Build
+        run: |
+          if [ -f ./gradlew ]; then chmod +x ./gradlew; GRADLE=./gradlew; else GRADLE=gradle; fi
+          $GRADLE build
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: vessels-build
+          path: build/libs/
+          if-no-files-found: error
+
+  # --------------------------------------------------------------- release
+  # master -> rolling "dev" prerelease
+  release-dev:
+    name: Publish dev build
+    needs: build
+    if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download build
+        uses: actions/download-artifact@v8
+        with:
+          name: vessels-build
+          path: dist
+
+      - name: Publish dev build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          JARS=()
+          for jar in dist/*.jar; do
+            case "$jar" in
+              *-sources.jar|*-javadoc.jar|*-dev.jar) ;;
+              *) JARS+=("$jar") ;;
+            esac
+          done
+          if [[ ${#JARS[@]} -eq 0 ]]; then
+            echo "::error::No jar to publish"; exit 1
+          fi
+
+          SHORT="${GITHUB_SHA::7}"
+          NOTES="Automatic development build of the Vessels mod, commit \`$SHORT\`. Not a stable release."
+          NOTES="$NOTES"$'\n\n'"${COMMIT_MSG:-}"
+
+          # Start fresh each time: drops the last build's jar and moves the tag to this commit
+          gh release delete dev --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes || true
+          gh release create dev --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --prerelease --latest=false \
+            --title "Dev build $SHORT" \
+            --notes "$NOTES" \
+            "${JARS[@]}"
+
+  # v* tag -> permanent release
+  release-prod:
+    name: Publish release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download build
+        uses: actions/download-artifact@v8
+        with:
+          name: vessels-build
+          path: dist
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          JARS=()
+          for jar in dist/*.jar; do
+            case "$jar" in
+              *-sources.jar|*-javadoc.jar|*-dev.jar) ;;
+              *) JARS+=("$jar") ;;
+            esac
+          done
+          if [[ ${#JARS[@]} -eq 0 ]]; then
+            echo "::error::No jar to publish"; exit 1
+          fi
+
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "Vessels $GITHUB_REF_NAME" --generate-notes "${JARS[@]}" \
+          || gh release upload "$GITHUB_REF_NAME" "${JARS[@]}" --repo "$GITHUB_REPOSITORY" --clobber
