@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    "vessels:flame_breath",
+    "vessels:brimstone",
+    "vessels:fire_nova",
+    "vessels:magma_shield",
+    "vessels:meteor",
+    "vessels:quake",
+    "vessels:earth_spikes",
+    "vessels:crimson_burst",
+    "vessels:holy_nova",
+    "vessels:radiant_dash",
+    "vessels:sunbeam_slash",
+    "vessels:blood_cleave",
+    "vessels:blood_leap",
+    "vessels:earth_slam",
+    "vessels:rockslide_dash",
+    "vessels:tidal_volley",
+    "vessels:riptide_dash",
+    "vessels:gravity_shift",
+    "vessels:repulse",
+    "vessels:sky_orb",
+    "vessels:flame_beam",
+    "vessels:fire_dash",
+    "vessels:holy_light",
+    "vessels:ability"
+  ]
+}
