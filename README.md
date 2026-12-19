@@ -12,6 +12,3 @@ R = ability, G = secondary (rebindable). Left click with the Blood Gem fires ban
 
 ## Light wings
 Blessed Wings are a registered item (`vessels:blessed_wings`, `BlessedWingsItem`) using Fabric's `FabricElytraItem` for gliding. `ElytraLayerMixin` makes the elytra layer draw it with `textures/entity/blessed_wings.png`.
-
-## Unverified (never compiled in the sandbox)
-`FabricElytraItem.useCustomElytra`, the `ItemStack.is` redirect in ElytraLayer.render, Fabric attachment builder (`copyOnDeath`), `ServerEntityWorldChangeEvents`, `ClientPreAttackCallback`, `WorldRenderEvents.LAST` accessors, `HudRenderCallback`, the mixin targets/descriptors (Block.getDrops, LivingEntity.onEffectAdded, ThrownEnderpearl.onHit, ThrownPotion.onHit, Player.drop, ElytraLayer.render), Veil artifact `foundry.veil:veil-fabric-1.21.1:4.0.0`, FLK and Fabric API version strings, Loom `1.16-SNAPSHOT`. Paste any errors and they will be fixed.
